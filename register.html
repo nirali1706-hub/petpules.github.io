@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register 🐶</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(to bottom, #fff7b2, #ffc0f3);
+}
+
+.register-container{
+  width:90%;
+  max-width:500px;
+}
+
+h1{
+  text-align:left;
+  margin-bottom:25px;
+  font-size:32px;
+}
+
+.register-form{
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+.form-group{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+label{
+  width:170px;
+  font-weight:600;
+}
+
+input{
+  flex:1;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background: linear-gradient(to right, #b8c6ff, #b38cff);
+  outline:none;
+  font-size:15px;
+  box-shadow:0 6px 10px rgba(0,0,0,0.2);
+}
+
+input::placeholder{
+  color:#000;
+}
+
+.error{
+  font-size:13px;
+  color:red;
+  margin-left:185px;
+}
+
+.btn{
+  width:150px;
+  margin:30px auto 0;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  background: linear-gradient(to right, #9adfff, #b58cff);
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 8px 15px rgba(0,0,0,0.25);
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 18px rgba(0,0,0,0.3);
+}
+
+@media(max-width:600px){
+  .form-group{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  label{
+    width:100%;
+  }
+  .error{
+    margin-left:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-container">
+  <h1>Register 🐶</h1>
+
+  <form class="register-form" onsubmit="return validateForm()">
+
+    <div class="form-group">
+      <label>enter your name:</label>
+      <input type="text" id="name" placeholder="your name">
+    </div>
+    <span class="error" id="nameError"></span>
+
+    <div class="form-group">
+      <label>enter your Email:</label>
+      <input type="email" id="email" placeholder="your Email">
+    </div>
+    <span class="error" id="emailError"></span>
+
+    <div class="form-group">
+      <label>enter your number:</label>
+      <input type="tel" id="phone" placeholder="your number">
+    </div>
+    <span class="error" id="phoneError"></span>
+
+    <div class="form-group">
+      <label>enter user name :</label>
+      <input type="text" id="username" placeholder="user name">
+    </div>
+    <span class="error" id="userError"></span>
+
+    <div class="form-group">
+      <label>enter password :</label>
+      <input type="password" id="password" placeholder="password">
+    </div>
+    <span class="error" id="passError"></span>
+
+    <div class="form-group">
+      <label>enter confirm password :</label>
+      <input type="password" id="cpassword" placeholder="confirm password">
+    </div>
+    <span class="error" id="cpassError"></span>
+
+    <button type="submit" class="btn"> <a href="login.html"> Login </a> </button>
+
+  </form>
+</div>
+
+<script>
+function validateForm(){
+  let valid = true;
+
+  // Get values
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const cpassword = document.getElementById("cpassword").value;
+
+  // Clear errors
+  document.querySelectorAll(".error").forEach(e => e.innerText = "");
+
+  // Name
+  if(name.length < 3){
+    document.getElementById("nameError").innerText = "Name must be at least 3 characters";
+    valid = false;
+  }
+
+  // Email
+  if(!email.includes("@") || !email.includes(".")){
+    document.getElementById("emailError").innerText = "Enter valid email";
+    valid = false;
+  }
+
+  // Phone
+  if(phone.length !== 10 || isNaN(phone)){
+    document.getElementById("phoneError").innerText = "Enter 10 digit number";
+    valid = false;
+  }
+
+  // Username
+  if(username.length < 4){
+    document.getElementById("userError").innerText = "Username must be 4+ characters";
+    valid = false;
+  }
+
+  // Password
+  if(password.length < 6){
+    document.getElementById("passError").innerText = "Password must be 6+ characters";
+    valid = false;
+  }
+
+  // Confirm password
+  if(password !== cpassword){
+    document.getElementById("cpassError").innerText = "Passwords do not match";
+    valid = false;
+  }
+
+  if(valid){
+    alert("Registration Successful 🐾");
+    // window.location.href = "login.html";
+  }
+
+  return valid;
+}
+</script>
+
+</body>
+</html>

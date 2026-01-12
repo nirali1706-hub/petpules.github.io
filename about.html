@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | PetPules</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #fff1b8, #ffd1ec);
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .navbar nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .navbar nav a:hover {
+      color: #e91e63;
+    }
+
+    /* About Section */
+    .about {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px;
+    }
+
+    .about h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .about h3 {
+      margin: 25px 0 15px;
+      color: #e91e63;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    ul li {
+      padding: 8px 0;
+      line-height: 1.6;
+    }
+
+    .mission li::before,
+    .why li::before {
+      content: "🐾 ";
+    }
+
+    .features li {
+      margin-left: 10px;
+    }
+
+    .join {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 40px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: 50px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .navbar nav a {
+        margin: 0 10px;
+      }
+
+      .about {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      🐶🐾 <span>Pet Pules</span>
+    </div>
+    <nav>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section class="about">
+    <h2>🐶 About Us</h2>
+    <p class="intro">
+      A loving community created for pets and the people who care for them.
+      At <strong>PetPules</strong>, we believe pets are not just animals — they are family.
+      Our platform connects pet lovers, pet parents, adopters, and service providers
+      in one safe and friendly place.
+    </p>
+
+    <h3>💖 Our Mission</h3>
+    <ul class="mission">
+      <li>Help pets find loving homes</li>
+      <li>Reunite lost pets with their families</li>
+      <li>Support pet parents with care, services, and guidance</li>
+      <li>Build a trusted community for all pet lovers</li>
+    </ul>
+
+    <h3>🌍 What We Do</h3>
+    <ul class="features">
+      <li>🐕 <b>Pet Profiles</b> – Create and manage profiles for your pets</li>
+      <li>🏠 <b>Pet Adoption</b> – Help pets find forever homes</li>
+      <li>🔍 <b>Lost & Found</b> – Report and search for lost pets</li>
+      <li>💬 <b>Community Posts & Chat</b> – Connect with other pet lovers</li>
+      <li>🏥 <b>Pet Services</b> – Discover vets, trainers, groomers, and more</li>
+      <li>📚 <b>Pet Care Tips</b> – Learn how to keep your pet healthy and happy</li>
+    </ul>
+
+    <h3>🐾 Why Choose PetPlus?</h3>
+    <ul class="why">
+      <li>✔ Easy-to-use & pet-friendly design</li>
+      <li>✔ Secure and trusted platform</li>
+      <li>✔ Community-driven support</li>
+      <li>✔ All pet services in one place</li>
+      <li>✔ Built with love for animals</li>
+    </ul>
+
+    <div class="join">
+      <h3>❤️ Join Our Community</h3>
+      <p>
+        Whether you’re a pet parent, adopter, rescuer, or animal lover —
+        <b>PetPlus</b> is your home. Together, let’s make the world a better place for pets. 🐾💖
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 petpules. All rights reserved</p>
+    <p>Made with ❤️ for pets & humans</p>
+  </footer>
+
+</body>
+</html>

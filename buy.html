@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Food Store</title>
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(180deg, #fff9c4 0%, #fce4ec 50%, #f3e5f5 100%);
+        --btn-bg: rgba(179, 157, 255, 0.8);
+        --btn-hover: rgba(149, 117, 205, 1);
+        --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--primary-gradient);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    header {
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .header-icon {
+        width: 80px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        color: #333;
+        margin: 0;
+        text-transform: lowercase;
+    }
+
+    .catalog {
+        max-width: 1000px;
+        width: 90%;
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+        padding-bottom: 100px;
+    }
+
+    .product-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .image-group {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .image-group img {
+        max-height: 180px;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+    }
+
+    .image-group img:hover {
+        transform: translateY(-5px);
+    }
+
+    .image-group img:active {
+        transform: scale(0.95);
+    }
+
+    .controls {
+        display: flex;
+        gap: 20px;
+    }
+
+    .btn {
+        background: var(--btn-bg);
+        color: #000;
+        padding: 10px 40px;
+        border-radius: 4px;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+        background: var(--btn-hover);
+        color: #fff;
+        transform: scale(1.05);
+    }
+
+    .price-tag {
+        cursor: default;
+    }
+
+    @media (max-width: 600px) {
+        .image-group img {
+            max-height: 120px;
+        }
+        h1 {
+            font-size: 1.8rem;
+        }
+        .controls {
+            flex-direction: column;
+        }
+    }
+
+    /* Modal styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 500px;
+        position: relative;
+        text-align: center;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        color: #555;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .form-group input {
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        outline: none;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 50px;
+        background: linear-gradient(to bottom, #b2ebf2, #b39ddb);
+        font-weight: bold;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .submit-btn:hover {
+        transform: scale(1.05);
+    }
+
+    #modalPrice {
+        font-weight: bold;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+</style>
+</head>
+
+<body>
+    
+
+
+<header>
+    <svg class="header-icon" viewBox="0 0 100 100">
+        <path d="M10 50C10 72 28 90 50 90C72 90 90 72 90 50H10Z" fill="black"/>
+        <circle cx="30" cy="30" r="5" fill="black"/>
+        <circle cx="50" cy="20" r="4" fill="black"/>
+    </svg>
+    <h1>food items</h1>
+</header>
+
+<main class="catalog">
+
+    <section class="product-row">
+        <div class="image-group">
+            <img src="https://via.placeholder.com/100x150?text=Pedigree+1">
+            <img src="https://via.placeholder.com/120x180?text=Pedigree+2">
+            <img src="https://via.placeholder.com/120x180?text=Pedigree+3">
+        </div>
+        <div class="controls">
+            <div class="btn price-tag">$500</div>
+            <button class="btn buy-btn" data-price="500"> aBuy</button>
+        </div>
+    </section>
+
+    <section class="product-row">
+        <div class="image-group">
+            <img src="https://via.placeholder.com/120x180?text=Count+Bal">
+            <img src="https://via.placeholder.com/120x180?text=High+Energy">
+            <img src="https://via.placeholder.com/120x180?text=Cat+Stars">
+        </div>
+        <div class="controls">
+            <div class="btn price-tag">$700</div>
+            <button class="btn buy-btn" data-price="700">Buy</button>
+        </div>
+    </section>
+
+</main>
+
+<!-- Modal -->
+<div class="modal" id="buyModal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <h2>Buy Food Item</h2>
+        <div id="modalPrice">Price: $0</div>
+
+        <div class="form-group">
+            <label>Enter your name:</label>
+            <input type="text" id="name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+            <label>Enter your phone:</label>
+            <input type="tel" id="phone" placeholder="Your phone">
+        </div>
+        <div class="form-group">
+            <label>Enter your location:</label>
+            <input type="text" id="location" placeholder="Your location">
+        </div>
+
+        <button class="submit-btn" id="submitBtn">Submit</button>
+    </div>
+</div>
+
+<script>
+    const buyButtons = document.querySelectorAll(".buy-btn");
+    const modal = document.getElementById("buyModal");
+    const closeModal = document.getElementById("closeModal");
+    const modalPrice = document.getElementById("modalPrice");
+    const submitBtn = document.getElementById("submitBtn");
+
+    let currentPrice = 0;
+
+    // Open modal and set price
+    buyButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            currentPrice = button.dataset.price;
+            modalPrice.textContent = `Price: $${currentPrice}`;
+            modal.style.display = "flex";
+        });
+    });
+
+    // Close modal
+    closeModal.addEventListener("click", () => modal.style.display = "none");
+    window.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+
+    // Form validation
+    submitBtn.addEventListener("click", () => {
+        const name = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const location = document.getElementById("location").value.trim();
+
+        if (!name) { alert("Please enter your name"); return; }
+        if (!phone) { alert("Please enter your phone"); return; }
+        if (!/^[0-9]{10}$/.test(phone)) { alert("Please enter a valid 10-digit phone number"); return; }
+        if (!location) { alert("Please enter your location"); return; }
+
+        alert(`Purchase successful!\nPrice: $${currentPrice}\nName: ${name}`);
+        console.log({ price: currentPrice, name, phone, location });
+        modal.style.display = "none";
+    });
+</script>
+
+</body>
+</html>

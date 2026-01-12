@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPlus Login</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #fff4b8, #ffb6f2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container {
+  width: 90%;
+  max-width: 700px;
+  padding: 30px;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.form-row label {
+  min-width: 200px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.form-row input {
+  flex: 1;
+  padding: 18px 20px;
+  font-size: 22px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: linear-gradient(to right, #b5c7ff, #b38bff);
+  box-shadow: 0 12px 10px rgba(0, 0, 0, 0.25);
+}
+
+.error {
+  color: red;
+  font-size: 18px;
+  margin-left: 220px;
+  margin-top: -25px;
+}
+
+.password-box {
+  position: relative;
+  flex: 1;
+}
+
+.toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Button */
+.login-btn {
+  margin: 40px auto 0;
+  padding: 14px 50px;
+  font-size: 26px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: linear-gradient(to right, #a9f1df, #a77cff);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+
+.login-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .title {
+    font-size: 36px;
+    text-align: center;
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-row label {
+    font-size: 22px;
+  }
+
+  .form-row input {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .error {
+    margin-left: 0;
+    font-size: 16px;
+  }
+
+  .login-btn {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+  <h1 class="title">Login 🐶</h1>
+
+  <form class="login-form" onsubmit="return validateForm()">
+
+    <div class="form-row">
+      <label>enter user name :</label>
+      <input type="text" id="username" placeholder="user name">
+    </div>
+    <div id="userError" class="error"></div>
+
+    <div class="form-row">
+      <label>enter password :</label>
+      <div class="password-box">
+        <input type="password" id="password" placeholder="password">
+        <span class="toggle" onclick="togglePassword()">👁</span>
+      </div>
+    </div>
+    <div id="passError" class="error"></div>
+
+    <button type="submit" class="login-btn"> <a href="feed.html"> petplus </a></button>
+
+  </form>
+</div>
+
+<script>
+function validateForm() {
+  let username = document.getElementById("username").value.trim();
+  let password = document.getElementById("password").value.trim();
+
+  let userError = document.getElementById("userError");
+  let passError = document.getElementById("passError");
+
+  userError.innerHTML = "";
+  passError.innerHTML = "";
+
+  let isValid = true;
+
+  if (username === "") {
+    userError.innerHTML = "Username is required";
+    isValid = false;
+  } else if (username.length < 3) {
+    userError.innerHTML = "Username must be at least 3 characters";
+    isValid = false;
+  }
+
+  if (password === "") {
+    passError.innerHTML = "Password is required";
+    isValid = false;
+  } else if (password.length < 6) {
+    passError.innerHTML = "Password must be at least 6 characters";
+    isValid = false;
+  }
+
+  if (isValid) {
+    alert("Login Successful 🐾");
+    window.location.href = "feed.html";
+  }
+
+  return false;
+}
+
+function togglePassword() {
+  let pass = document.getElementById("password");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

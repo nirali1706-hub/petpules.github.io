@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Post</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #fff4b8, #ffc6f2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.post-container {
+  width: 100%;
+  max-width: 800px;
+}
+
+h1 {
+  margin-bottom: 40px;
+}
+
+.post-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+}
+
+.label {
+  font-size: 1.2rem;
+}
+
+.input-box {
+  background: linear-gradient(135deg, #b7c5ff, #b08cff);
+  height: 70px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  color: white;
+}
+
+.input-box input,
+.input-box textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: white;
+}
+
+textarea {
+  resize: none;
+  height: 100%;
+  padding-top: 18px;
+}
+
+.file-name {
+  grid-column: 2;
+  font-size: 0.9rem;
+}
+
+.btn-wrapper {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-top: 30px;
+}
+
+button {
+  padding: 12px 35px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #9fe3ff, #b48cff);
+}
+
+@media (max-width: 768px) {
+  .post-form {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="post-container">
+  <h1>Pet Post 🐾</h1>
+
+  <form class="post-form" id="postForm">
+    <div class="label">Add pic / video</div>
+    <div class="input-box">
+      <input type="file" id="mediaInput" accept="image/*,video/*">
+    </div>
+    <div class="file-name" id="fileName"></div>
+
+    <div class="label">Caption</div>
+    <div class="input-box">
+      <textarea id="caption" placeholder="Write a caption..."></textarea>
+    </div>
+
+    <div class="btn-wrapper">
+      <button type="submit">Add Post</button>
+    </div>
+  </form>
+</div>
+
+<script>
+const mediaInput = document.getElementById("mediaInput");
+const fileName = document.getElementById("fileName");
+const caption = document.getElementById("caption");
+const form = document.getElementById("postForm");
+
+mediaInput.addEventListener("change", () => {
+  fileName.textContent = mediaInput.files.length
+    ? "Selected: " + mediaInput.files[0].name
+    : "";
+});
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+
+  if (!caption.value.trim() || !mediaInput.files.length) {
+    alert("Please add media and caption 🐾");
+    return;
+  }
+
+  const file = mediaInput.files[0];
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const post = {
+      caption: caption.value,
+      media: reader.result,
+      type: file.type.startsWith("video") ? "video" : "image"
+    };
+
+    const posts = JSON.parse(localStorage.getItem("posts")) || [];
+    posts.unshift(post);
+    localStorage.setItem("posts", JSON.stringify(posts));
+
+    alert("Post added successfully 🎉");
+    window.location.href = "feed.html";
+  };
+
+  reader.readAsDataURL(file);
+});
+</script>
+
+</body>
+</html>

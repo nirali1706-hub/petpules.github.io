@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Doctor Directory</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #fff9c4 0%, #fce4ec 50%, #f8bbd0 100%);
+            --btn-gradient: linear-gradient(90deg, #b39ddb, #9575cd);
+            --table-border: #000000;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header Section */
+        .header {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-placeholder {
+            font-size: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Search Container */
+        .search-container {
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #9575cd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            background: var(--btn-gradient);
+            color: black;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Table Design */
+        .table-wrapper {
+            width: 100%;
+            max-width: 900px;
+            overflow-x: auto;
+            background: transparent;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: transparent;
+        }
+
+        th, td {
+            border: 2px solid var(--table-border);
+            padding: 15px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: rgba(255, 255, 255, 0.2);
+            font-size: 1.2rem;
+            text-transform: capitalize;
+        }
+
+        .dr-name {
+            font-weight: 500;
+        }
+
+        .dr-number {
+            font-weight: bold;
+        }
+
+        .check-mark {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #000;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .slogan {
+                font-size: 1.2rem;
+                margin-top: 10px;
+            }
+
+            th, td {
+                padding: 10px 5px;
+                font-size: 0.9rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-area">
+            <div class="logo-placeholder">🐱🐶</div>
+            <div style="font-size: 2rem;">🐾</div>
+        </div>
+        <div class="slogan">we provide a best pet doctor</div>
+    </header>
+
+    <!-- Search Input -->
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by name, city, or number">
+        <button class="search-btn" onclick="searchTable()">Search</button>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="doctorTable">
+            <thead>
+                <tr>
+                    <th>name</th>
+                    <th>city</th>
+                    <th>number</th>
+                    <th>click for fix appointment</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="dr-name">Dr. Rahul Mehta<br>Dr. Neha Shah</td>
+                    <td>Ahmedabad</td>
+                    <td class="dr-number">98765 43210<br>91234 56789</td>
+                    <td><span class="check-mark"><a href="service-appoitmnet.html">✓</a></span></td>
+                </tr>
+                <tr>
+                    <td class="dr-name">Dr. Amit Patel<br>Dr. Pooja Desai</td>
+                    <td>Surat</td>
+                    <td class="dr-number">99887 66554<br>90909 80808</td>
+                    <td><span class="check-mark"><a href="service-appoitmnet.html">✓</a></span></td>
+                </tr>
+                <tr>
+                    <td class="dr-name">Dr. Kunal Joshi</td>
+                    <td>Vadodara</td>
+                    <td class="dr-number">98760 12345</td>
+                    <td><span class="check-mark"><a href="service-appoitmnet.html">✓</a></span></td>
+                </tr>
+                <tr>
+                    <td class="dr-name">Dr. Suresh Makwana</td>
+                    <td>Rajkot</td>
+                    <td class="dr-number">98989 56565</td>
+                    <td><span class="check-mark"><a href="service-appoitmnet.html">✓</a></span></td>
+                </tr>
+                <tr>
+                    <td class="dr-name">Dr. Ankit Verma</td>
+                    <td>Mumbai</td>
+                    <td class="dr-number">90000 11223</td>
+                    <td><span class="check-mark"><a href="service-appoitmnet.html">✓</a></span></td>
+                </tr>
+                <tr>
+                    <td class="dr-name">Dr. Rohan Malhotra</td>
+                    <td>Delhi</td>
+                    <td class="dr-number">92222 33445</td>
+                    <td><span class="check-mark"><a href="service-appoitmnet.html">✓</a></span></td>
+                </tr>
+                <tr>
+                    <td class="dr-name">Dr. Priya Kulkarni</td>
+                    <td>Pune</td>
+                    <td class="dr-number">94444 55667</td>
+                    <td><span class="check-mark"><a href="service-appoitmnet.html">✓</a></span></td>
+                </tr>
+                <tr>
+                    <td class="dr-name">Dr. Nikhil Reddy</td>
+                    <td>Hyderabad</td>
+                    <td class="dr-number">95555 66778</td>
+                    <td><span class="check-mark"><a href="service-appoitmnet.html">✓</a></span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- JavaScript for Search -->
+    <script>
+        function searchTable() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const table = document.getElementById('doctorTable');
+            const rows = table.getElementsByTagName('tr');
+
+            // Loop through table rows
+            for (let i = 1; i < rows.length; i++) { // start from 1 to skip header
+                let cells = rows[i].getElementsByTagName('td');
+                let found = false;
+
+                for (let j = 0; j < cells.length - 1; j++) { // skip last column with button
+                    if (cells[j].textContent.toLowerCase().includes(input)) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                rows[i].style.display = found ? '' : 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>

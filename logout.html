@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Logout Modal</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Page Background */
+body {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #fff7b2, #ffbdf5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Demo content */
+.page-content {
+  text-align: center;
+}
+
+.page-content button {
+  padding: 14px 30px;
+  font-size: 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #c7c6ff, #b18cff);
+  color: #000;
+  font-weight: 600;
+}
+
+/* Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Modal Box */
+.logout-box {
+  width: 90%;
+  max-width: 520px;
+  background: linear-gradient(135deg, #c7c6ff, #b18cff);
+  border-radius: 14px;
+  padding: 40px 20px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.logout-box h2 {
+  font-size: 32px;
+  margin-bottom: 35px;
+  color: #000;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  min-width: 130px;
+  padding: 15px 35px;
+  font-size: 22px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #fff3a0, #ffb5f3);
+  color: #000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .logout-box h2 {
+    font-size: 26px;
+  }
+
+  .btn {
+    font-size: 18px;
+    min-width: 110px;
+    padding: 12px 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Page Content -->
+<div class="page-content">
+  <button onclick="openModal()">Logout</button>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="logout-box">
+    <h2>Log out?</h2>
+
+    <div class="btn-group">
+      <button class="btn" onclick="confirmLogout()"> <a href="home.html">Yes</a></button>
+      <button class="btn" onclick="closeModal()"><a href="feed.html">No</a></button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("logoutModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("logoutModal").style.display = "none";
+}
+
+function confirmLogout() {
+  window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Pet Pulse</title>
+  <style>
+    /* General Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #ffe0ea, #ffb7f0);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #fff3b0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+    }
+
+    nav a.active {
+      font-weight: bold;
+    }
+
+    /* Hero */
+    .hero {
+      background: url("https://images.unsplash.com/photo-1558788353-f76d92427f16") center/cover no-repeat;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .hero-content {
+      background: rgba(255,255,255,0.7);
+      padding: 20px 25px;
+      border-radius: 15px;
+      max-width: 400px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .info p {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Contact Section */
+    .contact {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .contact h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    /* Form */
+    .contact-form {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      border: none;
+      outline: none;
+      padding: 15px 20px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #9be7ff, #b28dff);
+      font-size: 15px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+    }
+
+    textarea {
+      border-radius: 20px;
+      min-height: 120px;
+      resize: none;
+    }
+
+    /* Button */
+    button {
+      background: linear-gradient(135deg, #9be7ff, #b28dff);
+      border: none;
+      padding: 12px 40px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* Error message */
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero {
+        height: auto;
+      }
+
+      .hero-content {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🐾 <span>Pet Pulse</span></div>
+    <nav>
+      <a href="about.html">About us</a>
+      <a href="contact.html" class="active">Contact us</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Contact Us 🐶</h2>
+      <p>We’d love to hear from you!</p>
+      <div class="info">
+        <p>📍 Ahmedabad, India</p>
+        <p>✉ support@petplus.com</p>
+        <p>📞 +91 98765 43210</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="contact">
+    <h2>Send Message</h2>
+    <form class="contact-form" id="contactForm">
+      <div class="form-group">
+        <label>Enter your full name:</label>
+        <input type="text" id="name" placeholder="Full name" required />
+        <div class="error" id="nameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Enter your Email address:</label>
+        <input type="email" id="email" placeholder="Email address" required />
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Enter your phone number:</label>
+        <input type="tel" id="phone" placeholder="Your number" />
+        <div class="error" id="phoneError"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Type your message:</label>
+        <textarea id="message" placeholder="Your message"></textarea>
+        <div class="error" id="messageError"></div>
+      </div>
+
+      <button type="submit"> <a href="home.html">Send </a></button>
+    </form>
+  </section>
+
+  <script>
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Clear previous errors
+      document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+      let valid = true;
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      // Name validation
+      if (name === "") {
+        document.getElementById("nameError").textContent = "Name is required.";
+        valid = false;
+      }
+
+      // Email validation
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (email === "") {
+        document.getElementById("emailError").textContent = "Email is required.";
+        valid = false;
+      } else if (!email.match(emailPattern)) {
+        document.getElementById("emailError").textContent = "Enter a valid email.";
+        valid = false;
+      }
+
+      // Phone validation (optional)
+      const phonePattern = /^[0-9]{10}$/;
+      if (phone && !phone.match(phonePattern)) {
+        document.getElementById("phoneError").textContent = "Enter a valid 10-digit phone number.";
+        valid = false;
+      }
+
+      // Message validation
+      if (message === "") {
+        document.getElementById("messageError").textContent = "Message cannot be empty.";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("Form submitted successfully!");
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

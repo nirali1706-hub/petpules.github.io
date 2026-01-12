@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paw Events</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ---------- BODY ---------- */
+body{
+    background:linear-gradient(180deg,#FFF9C4,#F8BBD0,#F06292);
+    min-height:100vh;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar{
+    width:100%;
+    background: #fff4b0;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size:1.6rem;
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    transition:color 0.3s;
+}
+
+.nav-links a:hover{
+    color:#F06292;
+}
+
+/* ---------- MAIN CONTENT ---------- */
+.main{
+    min-height:calc(100vh - 80px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    max-width:600px;
+    width:100%;
+    text-align:center;
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+button{
+    padding:14px 40px;
+    font-size:1.2rem;
+    font-weight:700;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:linear-gradient(90deg,#9FA8DA,#CE93D8);
+    transition:transform 0.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+/* ---------- EVENT CARD ---------- */
+.event-card{
+    margin-top:40px;
+    text-align:left;
+    display:none;
+     background: linear-gradient(to bottom, #fff7c2, #ffd6ec);
+    padding:25px;
+    border-radius:12px;
+}
+
+.event-card h2{
+    margin-bottom:20px;
+}
+
+.label{
+    font-weight:700;
+    width:100px;
+    display:inline-block;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:768px){
+    .nav-links{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------- NAVBAR ---------- -->
+<div class="navbar">
+  <div class="logo">🐾 PET PULES</div>
+  <div class="nav-links">
+    <a href="feed.html">Home</a>
+    <a href="adoption.html">Adoption</a>
+    <a href="lost-found.html">Lost&Found</a>
+    <a href="service.html">Service</a>
+    <a href="petcare.html">Pet care</a>
+    <a href="event.html">Event</a>
+    <a href="chat.html">Chat</a>
+  </div>
+  <div class="logout"><a href="logout.html">Logout</a></div>
+</div>
+
+<!-- ---------- MAIN CONTENT ---------- -->
+<div class="main">
+    <div class="container">
+        <h1>🐾 Paw Events</h1>
+        <p>Add your pet event and make memories together</p>
+
+        <button onclick="openModal()">Add Your Event</button>
+
+        <div class="event-card" id="eventCard">
+            <h2>Today's Event</h2>
+            <p><span class="label">Location:</span> 📍 <span id="showLocation"></span></p>
+            <p><span class="label">Date:</span> <span id="showDate"></span></p>
+            <p><span class="label">Time:</span> <span id="showTime"></span></p>
+        </div>
+    </div>
+</div>
+
+<script>
+function openModal(){
+    window.location.href = "add-event.html";
+}
+
+const eventData = JSON.parse(localStorage.getItem("pawEvent"));
+
+if(eventData){
+    document.getElementById("showLocation").innerText = eventData.location;
+    document.getElementById("showDate").innerText = eventData.date;
+    document.getElementById("showTime").innerText = eventData.time;
+    document.getElementById("eventCard").style.display = "block";
+}
+</script>
+
+</body>
+</html>

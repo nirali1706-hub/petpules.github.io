@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pet Service</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: "Poppins", Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(to bottom, #fff4b8, #ffc1f3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Navbar */
+    .navbar {
+        width: 100%;
+        background: #fff4b0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .navbar .logo {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .navbar .nav-links a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    .navbar .nav-links a:hover {
+        color: #9b8cff;
+    }
+
+    .navbar .logout a {
+        padding: 8px 16px;
+        
+        color:black;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.3s;
+    }
+
+    .navbar .logout a:hover {
+        background: #ff6b6b;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        padding: 40px 20px;
+        margin-top: 30px; /* space under navbar */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Header */
+    .header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .header p {
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 50px;
+        text-align: center;
+    }
+
+    /* Services */
+    .services {
+        display: flex;
+        gap: 40px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .service-card {
+        flex: 1;
+        min-width: 260px;
+        text-align: center;
+        
+        padding: 30px 20px;
+       
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .icon-box {
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        font-size: 110px;
+        transition: transform 0.3s ease;
+    }
+
+    /* .service-card:hover .icon-box {
+        transform: scale(1.1);
+    } */
+
+    .btn {
+        display: inline-block;
+        padding: 15px 30px;
+        background: linear-gradient(to right, #9b8cff, #caa6ff);
+        color: #000;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+        box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+    }
+
+    .btn:active {
+        transform: translateY(6px);
+        box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .header h1 {
+            font-size: 28px;
+        }
+
+        .header p {
+            font-size: 16px;
+        }
+
+        .services {
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .navbar {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">🐾 PET PULES</div>
+        <div class="nav-links">
+            <a href="feed.html">Home</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="lost-found.html">Lost&Found</a>
+            <a href="service.html">Service</a>
+            <a href="petcare.html">Pet care</a>
+            <a href="event.html">Event</a>
+            <a href="chat.html">Chat</a>
+        </div>
+        <div class="logout"><a href="logout.html">Logout</a></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Service 🐶</h1>
+            <p>We provide special service to users – food & doctor</p>
+        </div>
+
+        <div class="services">
+            <!-- Food Service -->
+            <div class="service-card">
+                <div class="icon-box">
+                    🍲🦴
+                </div>
+                <button class="btn" onclick="goToService('food')">
+                <a href="food.html">   Click here for food item</a> 
+                </button>
+            </div>
+
+            <!-- Doctor Service -->
+            <div class="service-card">
+                <div class="icon-box">
+                    🐶🐱👣
+                </div>
+                <button class="btn" onclick="goToService('doctor')">
+                   <a href="service-doctor.html"> Click here for doctor appointment</a>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function goToService(type) {
+            let message = "";
+
+            if (type === "food") {
+                message = "Do you want to view pet food items?";
+            } else if (type === "doctor") {
+                message = "Do you want to book a doctor appointment?";
+            }
+
+            const confirmAction = confirm(message);
+
+            if (confirmAction) {
+                console.log("User selected:", type);
+
+                if (type === "food") {
+                    window.location.href = "service-food.html";
+                } else {
+                    window.location.href = "service-doctor.html";
+                }
+            } else {
+                console.log("User canceled:", type);
+            }
+        }
+    </script>
+</body>
+</html>

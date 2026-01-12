@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Food Store</title>
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(180deg, #fff9c4 0%, #fce4ec 50%, #f3e5f5 100%);
+        --btn-bg: rgba(179, 157, 255, 0.8);
+        --btn-hover: rgba(149, 117, 205, 1);
+        --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--primary-gradient);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    header {
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .header-icon {
+        width: 80px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        color: #333;
+        margin: 0;
+        text-transform: lowercase;
+    }
+
+    .catalog {
+        max-width: 1000px;
+        width: 90%;
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+        padding-bottom: 100px;
+    }
+
+    .product-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .image-group {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .image-group img {
+        max-height: 180px;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+    }
+
+    .image-group img:hover {
+        transform: translateY(-5px);
+    }
+
+    .image-group img:active {
+        transform: scale(0.95);
+    }
+
+    .controls {
+        display: flex;
+        gap: 20px;
+    }
+
+    .btn {
+        background: var(--btn-bg);
+        color: #000;
+        padding: 10px 40px;
+        border-radius: 4px;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+        background: var(--btn-hover);
+        color: #fff;
+        transform: scale(1.05);
+    }
+
+    .price-tag {
+        cursor: default;
+    }
+
+    @media (max-width: 600px) {
+        .image-group img {
+            max-height: 120px;
+        }
+        h1 {
+            font-size: 1.8rem;
+        }
+        .controls {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <svg class="header-icon" viewBox="0 0 100 100">
+        <path d="M10 50C10 72 28 90 50 90C72 90 90 72 90 50H10Z" fill="black"/>
+        <circle cx="30" cy="30" r="5" fill="black"/>
+        <circle cx="50" cy="20" r="4" fill="black"/>
+    </svg>
+    <h1>food items</h1>
+</header>
+
+<main class="catalog">
+
+    <section class="product-row">
+        <div class="image-group">
+            <img src="https://via.placeholder.com/100x150?text=Pedigree+1">
+            <img src="https://via.placeholder.com/120x180?text=Pedigree+2">
+            <img src="https://via.placeholder.com/120x180?text=Pedigree+3">
+        </div>
+        <div class="controls">
+            <div class="btn price-tag">$500</div>
+            <button class="btn buy-btn" data-price="500"> <a href="buy.html"> Buy </a></button>
+        </div>
+    </section>
+
+    <section class="product-row">
+        <div class="image-group">
+            <img src="https://via.placeholder.com/120x180?text=Count+Bal">
+            <img src="https://via.placeholder.com/120x180?text=High+Energy">
+            <img src="https://via.placeholder.com/120x180?text=Cat+Stars">
+        </div>
+        <div class="controls">
+            <div class="btn price-tag">$700</div>
+            <button class="btn buy-btn" data-price="700"><a href="buy.html"> Buy </a></button>
+        </div>
+    </section>
+
+     <section class="product-row">
+        <div class="image-group">
+            <img src="https://via.placeholder.com/100x150?text=Pedigree+1">
+            <img src="https://via.placeholder.com/120x180?text=Pedigree+2">
+            <img src="https://via.placeholder.com/120x180?text=Pedigree+3">
+        </div>
+        <div class="controls">
+            <div class="btn price-tag">$500</div>
+            <button class="btn buy-btn" data-price="500"> <a href="buy.html"> Buy </a></button>
+        </div>
+    </section>
+
+    <section class="product-row">
+        <div class="image-group">
+            <img src="https://via.placeholder.com/120x180?text=Count+Bal">
+            <img src="https://via.placeholder.com/120x180?text=High+Energy">
+            <img src="https://via.placeholder.com/120x180?text=Cat+Stars">
+        </div>
+        <div class="controls">
+            <div class="btn price-tag">$700</div>
+            <button class="btn buy-btn" data-price="700"> <a href="buy.html"> Buy </a></button>
+        </div>
+    </section>
+
+
+
+</main>
+
+<script>
+    const buyButtons = document.querySelectorAll(".buy-btn");
+
+    buyButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const price = button.dataset.price;
+            // Redirect to buy page with price query
+            window.location.href = `buy.html?price=${price}`;
+        });
+    });
+</script>
+
+</body>
+</html>

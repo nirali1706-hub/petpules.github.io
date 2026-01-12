@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lost & Found Pet</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #fff7b0, #ffc1f3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    label {
+      width: 200px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .input-box {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      background: linear-gradient(135deg, #b8c0ff, #b28dff);
+      box-shadow: 0 8px 0 rgba(0,0,0,0.12);
+    }
+
+    input[type="file"] {
+      padding: 13px;
+      cursor: pointer;
+    }
+
+    .preview img {
+      width: 120px;
+      margin-top: 10px;
+      border-radius: 12px;
+    }
+
+    .submit-btn {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    button {
+      padding: 14px 45px;
+      border-radius: 30px;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #9ad9ff, #b28dff);
+      box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+      font-weight: 600;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 16px 25px;
+      border-radius: 10px;
+      font-size: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-20px);
+      transition: 0.4s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      label {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast">✅ Report added successfully!</div>
+
+<div class="container">
+  <h1>Lost & Found 🐶</h1>
+
+  <form id="lostForm">
+    <div class="form-row">
+      <label>Pet name:</label>
+      <div class="input-box">
+        <input type="text" id="petName" placeholder="Pet name">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Pet photo:</label>
+      <div class="input-box">
+        <input type="file" id="petPhoto" accept="image/*">
+        <div class="preview" id="preview"></div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Breed:</label>
+      <div class="input-box">
+        <input type="text" id="breed" placeholder="Breed">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Age:</label>
+      <div class="input-box">
+        <input type="number" id="age" placeholder="Age">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Password:</label>
+      <div class="input-box">
+        <input type="password" id="password" placeholder="Password">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Date of lost:</label>
+      <div class="input-box">
+        <input type="date" id="lostDate">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Owner phone no:</label>
+      <div class="input-box">
+        <input type="tel" id="phone" placeholder="10-digit number">
+      </div>
+    </div>
+
+    <div class="submit-btn">
+      <button type="submit">Submit</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById("lostForm");
+  const petPhoto = document.getElementById("petPhoto");
+  const preview = document.getElementById("preview");
+  const phone = document.getElementById("phone");
+  const lostDate = document.getElementById("lostDate");
+  const toast = document.getElementById("toast");
+
+  lostDate.max = new Date().toISOString().split("T")[0];
+
+  phone.addEventListener("input", () => {
+    phone.value = phone.value.replace(/[^0-9]/g, "");
+  });
+
+  petPhoto.addEventListener("change", () => {
+    preview.innerHTML = "";
+    if (petPhoto.files[0]) {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(petPhoto.files[0]);
+      preview.appendChild(img);
+    }
+  });
+
+  function showToast() {
+    toast.classList.add("show");
+    setTimeout(() => {
+      toast.classList.remove("show");
+      window.location.href = "feed.html";
+    }, 2000);
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (!petName.value.trim()) return alert("Enter pet name");
+    if (!petPhoto.files.length) return alert("Upload pet photo");
+    if (!breed.value.trim()) return alert("Enter breed");
+    if (age.value <= 0) return alert("Enter valid age");
+    if (password.value.length < 6) return alert("Password must be 6+ characters");
+    if (!lostDate.value) return alert("Select lost date");
+    if (phone.value.length !== 10) return alert("Enter valid phone number");
+
+    showToast();
+  });
+</script>
+
+</body>
+</html>

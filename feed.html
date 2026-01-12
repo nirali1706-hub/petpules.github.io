@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Pules – Feed</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(to bottom, #fff7c2, #ffd6ec);
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff4b0;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #000;
+}
+
+.logout a {
+  font-weight: bold;
+  color: black;
+  text-decoration: none;
+}
+
+/* POSTS */
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.card img,
+.card video {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.caption {
+  padding: 12px;
+}
+
+.card-footer {
+  background: #b9a5f7;
+  padding: 10px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.icon {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.icon.heart.active {
+  color: #ff2f5f;
+}
+
+/* DELETE */
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* COMMENTS */
+.comments {
+  padding: 10px 12px;
+  border-top: 1px solid #eee;
+  display: none;
+}
+
+.comments ul {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.comments li {
+  background: #f5f5f5;
+  padding: 6px 10px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.comment-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.comment-box input {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 15px;
+  border: 1px solid #ccc;
+}
+
+.comment-box button {
+  border: none;
+  background: #b9a5f7;
+  border-radius: 15px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+/* CREATE */
+.create-post {
+  text-align: center;
+  margin: 60px 0;
+}
+
+.create-btn {
+  padding: 10px 30px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(to right, #8fd3f4, #84fab0);
+}
+
+.create-btn a {
+  text-decoration: none;
+  color: black;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(to top, #ffd1e8, #ffc1e0);
+}
+
+/* NOTIFICATION */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #ff4d6d;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 25px;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="notification" id="notify">❤️ You liked a pet!</div>
+
+<div class="navbar">
+  <div class="logo">🐾 PET PULES</div>
+  <div class="nav-links">
+    <a href="feed.html">Home</a>
+    <a href="adoption.html">Adoption</a>
+    <a href="lost-found.html">Lost&Found</a>
+    <a href="service.html">Service</a>
+    <a href="chat.html">Chat</a>
+  </div>
+  <div class="logout"><a href="logout.html">Logout</a></div>
+</div>
+
+<div class="container">
+  <div class="grid" id="grid"></div>
+
+  <div class="create-post">
+    <h2>Create your pet post</h2>
+    <button class="create-btn">
+      <a href="create-post.html">Create</a>
+    </button>
+  </div>
+</div>
+
+<footer>
+  <p>©2026 petpules. all rights reserved</p>
+</footer>
+
+<script>
+const grid = document.getElementById("grid");
+const notify = document.getElementById("notify");
+
+let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+function renderPosts() {
+  grid.innerHTML = "";
+
+  if (posts.length === 0) {
+    grid.innerHTML = "<p style='text-align:center'>No posts yet 🐾</p>";
+    return;
+  }
+
+  posts.forEach((post, index) => {
+    if (!post.comments) post.comments = [];
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.index = index;
+
+    card.innerHTML = `
+      <button class="delete-btn" data-index="${index}">Delete</button>
+
+      ${post.type === "video"
+        ? `<video class="media" controls src="${post.media}"></video>`
+        : `<img class="media" src="${post.media}">`
+      }
+
+      <div class="caption">${post.caption}</div>
+
+      <div class="card-footer">
+        <span class="icon heart">🤍</span>
+        <span class="icon comment">💬</span>
+        <span class="icon share">📤</span>
+      </div>
+
+      <div class="comments">
+        <div class="comment-box">
+          <input type="text" placeholder="Write a comment...">
+          <button class="send-comment">Post</button>
+        </div>
+        <ul>
+          ${post.comments.map(c => `<li>${c}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  localStorage.setItem("posts", JSON.stringify(posts));
+}
+
+renderPosts();
+
+document.addEventListener("click", e => {
+
+  if (e.target.classList.contains("heart")) {
+    toggleLike(e.target);
+  }
+
+  if (e.target.classList.contains("share")) {
+    if (navigator.share) {
+      navigator.share({
+        title: "Pet Pules",
+        text: "Check out this cute pet 🐾",
+        url: window.location.href
+      });
+    } else {
+      alert("Sharing not supported on this device");
+    }
+  }
+
+  if (e.target.classList.contains("comment")) {
+    const comments = e.target.closest(".card").querySelector(".comments");
+    comments.style.display = comments.style.display === "none" ? "block" : "none";
+  }
+
+  if (e.target.classList.contains("send-comment")) {
+    const card = e.target.closest(".card");
+    const index = card.dataset.index;
+    const input = e.target.previousElementSibling;
+
+    if (input.value.trim()) {
+      posts[index].comments.push(input.value.trim());
+      input.value = "";
+      renderPosts();
+    }
+  }
+
+  if (e.target.classList.contains("delete-btn")) {
+    const index = e.target.dataset.index;
+    if (confirm("Delete this post?")) {
+      posts.splice(index, 1);
+      localStorage.setItem("posts", JSON.stringify(posts));
+      renderPosts();
+    }
+  }
+});
+
+/* DOUBLE CLICK LIKE */
+document.addEventListener("dblclick", e => {
+  if (e.target.classList.contains("media")) {
+    const heart = e.target.closest(".card").querySelector(".heart");
+    if (!heart.classList.contains("active")) {
+      toggleLike(heart);
+    }
+  }
+});
+
+/* LIKE FUNCTION */
+function toggleLike(heart) {
+  heart.classList.toggle("active");
+  heart.textContent = heart.classList.contains("active") ? "❤️" : "🤍";
+  notify.style.display = "block";
+  setTimeout(() => notify.style.display = "none", 1200);
+}
+</script>
+
+</body>
+</html>

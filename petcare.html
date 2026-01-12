@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Care Guide</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(180deg, #fff9c4 0%, #fce4ec 50%, #f8bbd0 100%);
+      --text-color: #333;
+      --accent-color: #d81b60;
+      --card-bg: rgba(255, 255, 255, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-color);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+     
+      backdrop-filter: blur(10px);
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a,
+    .logout a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #333;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(216, 27, 96, 0.12);
+      color: var(--accent-color);
+    }
+
+    .logout a {
+      background: var(--accent-color);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .logout a:hover {
+      background: #ad1457;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: #000;
+    }
+
+    /* ================= CONTENT ================= */
+    .guide-section {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .guide-section:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      margin-bottom: 8px;
+      padding-left: 6px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .guide-section {
+        padding: 16px;
+      }
+
+      .nav-links a,
+      .logout a {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- NAVBAR -->
+    <header>
+      <div class="navbar">
+        <div class="logo">🐾 PET PULES</div>
+
+        <div class="nav-links">
+          <a href="feed.html">Home</a>
+          <a href="adoption.html">Adoption</a>
+          <a href="lost-found.html">Lost & Found</a>
+          <a href="service.html">Service</a>
+          <a href="petcare.html">Pet Care</a>
+          <a href="event.html">Event</a>
+          <a href="chat.html">Chat</a>
+        </div>
+
+        <div class="logout">
+          <a href="logout.html">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <h1>Pet Care Guide</h1>
+
+    <main>
+      <section class="guide-section">
+        <h2>1. Proper Nutrition</h2>
+        <ul>
+          <li>Give balanced, high-quality food suitable for your pet's age and breed</li>
+          <li>Always provide clean, fresh water</li>
+          <li>Avoid feeding chocolate, onions, grapes, bones, and spicy food</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2>2. Regular Vet Check-ups</h2>
+        <ul>
+          <li>Visit a pet doctor at least once a year</li>
+          <li>Keep vaccinations and deworming up to date</li>
+          <li>Consult a vet immediately if your pet shows unusual behavior</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2>3. Daily Exercise & Play</h2>
+        <ul>
+          <li>Take dogs for daily walks</li>
+          <li>Provide toys and playtime for mental stimulation</li>
+          <li>Regular activity keeps pets healthy and happy</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2>4. Grooming & Hygiene</h2>
+        <ul>
+          <li>Brush fur regularly to avoid hair fall and tangles</li>
+          <li>Bathe pets using pet-friendly shampoo only</li>
+          <li>Trim nails and clean ears carefully</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2>5. Clean & Safe Living Space</h2>
+        <ul>
+          <li>Keep sleeping and feeding areas clean and dry</li>
+          <li>Remove harmful objects and chemicals from reach</li>
+          <li>Provide a comfortable bed and shade</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2>6. Love, Care & Attention</h2>
+        <ul>
+          <li>Spend quality time with your pet</li>
+          <li>Train with patience and positive rewards</li>
+          <li>Pets need love, affection, and emotional care</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2>7. Emergency Care</h2>
+        <ul>
+          <li>Keep emergency vet numbers saved</li>
+          <li>Learn basic first aid for pets</li>
+          <li>Do not delay treatment during injuries or sickness</li>
+        </ul>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>
